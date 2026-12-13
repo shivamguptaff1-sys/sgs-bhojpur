@@ -19,7 +19,9 @@
         .btn-eng { background: #059669; }
         .btn-math { background: #7c3aed; }
         .btn-chem { background: #d97706; }
+        .btn-back { background: #64748b; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 14px; width: auto; display: inline-block; }
         .btn-subject:active { opacity: 0.85; }
+        .sub-title { font-size: 1.1rem; font-weight: 800; color: #1e3a8a; margin-bottom: 12px; }
         .quiz-top { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 12px; font-size: 0.95rem; }
         .p-bar-bg { width: 100%; height: 6px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
         .p-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.3s ease; }
@@ -40,20 +42,28 @@
         <p>Best Institute of Science • Mr. Sonu Sir</p>
     </div>
 
-    <!-- 1. LOGIN SCREEN -->
+    <!-- 1. LOGIN & MAIN SUBJECT SCREEN -->
     <div id="screenLogin" class="card">
         <div class="input-group">
             <label>विद्यार्थी का नाम (Student Name):</label>
             <input type="text" id="txtName" class="input-field" placeholder="उदा. Rahul Kumar">
         </div>
-        <p style="font-weight: bold; margin-bottom: 12px; color: #64748b; font-size: 0.85rem;">नीचे विषय पर टच करके टेस्ट शुरू करें:</p>
-        <button type="button" class="btn-subject btn-phy" onclick="runSubject('physics')">1. भौतिकी (Physics) - 5 प्रश्न</button>
-        <button type="button" class="btn-subject btn-eng" onclick="runSubject('english')">2. English (The Artist) - 50 Qs</button>
-        <button type="button" class="btn-subject btn-math" onclick="runSubject('math')">3. गणित (Matrices) - 4 प्रश्न</button>
-        <button type="button" class="btn-subject btn-chem" onclick="runSubject('chemistry')">4. रसायन (Electrochemistry) - 2 प्रश्न</button>
+        <p style="font-weight: bold; margin-bottom: 12px; color: #64748b; font-size: 0.85rem;">नीचे मुख्य विषय (Subject) चुनें:</p>
+        <button type="button" class="btn-subject btn-phy" onclick="openSubSubjects('physics')">1. भौतिकी (Physics)</button>
+        <button type="button" class="btn-subject btn-eng" onclick="openSubSubjects('english')">2. अंग्रेजी (English)</button>
+        <button type="button" class="btn-subject btn-math" onclick="openSubSubjects('math')">3. गणित (Mathematics)</button>
+        <button type="button" class="btn-subject btn-chem" onclick="openSubSubjects('chemistry')">4. रसायन (Chemistry)</button>
     </div>
 
-    <!-- 2. QUIZ SCREEN -->
+    <!-- 2. SUB-SUBJECT (CHAPTER) SCREEN -->
+    <div id="screenSubSubject" class="card" style="display: none;">
+        <button type="button" class="btn-subject btn-back" onclick="goBackToSubjects()">⬅ वापस जाएँ</button>
+        <div id="txtSelectedSubject" class="sub-title"></div>
+        <p style="font-weight: bold; margin-bottom: 12px; color: #64748b; font-size: 0.85rem;">टेस्ट शुरू करने के लिए अध्याय (Chapter) चुनें:</p>
+        <div id="boxSubSubjects"></div>
+    </div>
+
+    <!-- 3. QUIZ SCREEN -->
     <div id="screenQuiz" class="card" style="display: none;">
         <div class="quiz-top">
             <span id="txtQIndex">प्रश्न: 1 / 50</span>
@@ -66,7 +76,7 @@
         <div id="boxOptions"></div>
     </div>
 
-    <!-- 3. RESULT SCREEN -->
+    <!-- 4. RESULT SCREEN -->
     <div id="screenResult" class="score-box" style="display: none;">
         <h3 style="color: #1e3a8a;">SGS BHOJPUR, DUMRAON</h3>
         <p style="font-size: 0.8rem; color: #64748b; font-weight: bold;">OFFICIAL SCORE CARD</p>
@@ -74,6 +84,7 @@
         <div class="details-box">
             <div><strong>विद्यार्थी का नाम:</strong> <span id="resName"></span></div>
             <div><strong>विषय:</strong> <span id="resSubject"></span></div>
+            <div><strong>अध्याय:</strong> <span id="resSubSubject"></span></div>
             <div><strong>तारीख:</strong> <span id="resDate"></span></div>
             <div><strong>प्राप्तांक प्रतिशत:</strong> <span id="resPercent"></span>%</div>
         </div>
@@ -82,188 +93,163 @@
     </div>
 
     <script>
+        // सभी विषय और उनके अंदर के Sub-Subjects (Chapters)
         var testData = {
-            physics: [
-                {q:"विद्युत धारा का SI मात्रक है", o:["वोल्ट", "कूलॉम", "ओम", "एम्पियर"], a:3},
-                {q:"विद्युत धारा एक राशि है", o:["ध्रुवीय सदिश", "टेन्सर", "अदिश", "सदिश"], a:2},
-                {q:"ओम के नियम में V/I नियतांक को कहते हैं", o:["प्रतिरोधकता", "प्रतिरोध", "चालकता", "धारिता"], a:1},
-                {q:"प्रतिरोधकता (ρ) का SI मात्रक है", o:["म्हो", "ओम-मीटर", "ओम/मीटर", "ओम"], a:1},
-                {q:"चालकता का SI मात्रक है", o:["सीमेन", "वोल्ट", "ओम-मीटर", "ओम"], a:0}
-            ],
-            
-            english: [
-                {q:"Who is the author of the prose piece 'The Artist'?", o:["Pearl S. Buck", "H. E. Bates", "Shiga Naoya", "Anton Chekhov"], a:2},
-                {q:"Shiga Naoya is a celebrated ________ short story writer.", o:["Chinese", "Indian", "American", "Japanese"], a:3},
-                {q:"Shiga Naoya was born in the year _____ and died in _____.", o:["1883, 1971", "1890, 1965", "1872, 1950", "1901, 1969"], a:0},
-                {q:"The main character of the story 'The Artist' is:", o:["Benjy", "Seibei", "Nanukaka", "Lomov"], a:1},
-                {q:"Seibei was a ________ year old boy.", o:["ten", "eleven", "twelve", "thirteen"], a:2},
-                {q:"Seibei was passionately interested in collecting:", o:["stamps", "coins", "gourds", "marbles"], a:2},
-                {q:"Where did Seibei study?", o:["High school", "Primary school", "Middle school", "College"], a:1},
-                {q:"Seibei lived in a ________ town.", o:["harbor", "mountain", "desert", "forest"], a:0},
-                {q:"It took only _______ minutes to walk from one end of the town to the other.", o:["10", "20", "30", "40"], a:1},
-                {q:"Seibei’s father worked at a ________ shop.", o:["blacksmith's", "tailor's", "carpenter's", "goldsmith's"], a:2},
-                {q:"How much did Seibei pay to buy the beautiful five-inch gourd from the old woman?", o:["5 sen", "10 sen", "20 sen", "50 sen"], a:1},
-                {q:"The old woman was selling ________ at her stall.", o:["vegetables", "dried persimmons and oranges", "fresh fish", "sweets"], a:1},
-                {q:"What did Seibei use to extract the seeds from the gourds?", o:["A knife", "A spoon", "A needle", "A small awl"], a:3},
-                {q:"What did he do to get rid of the unpleasant smell of the gourd?", o:["Applied perfume", "Poured in tea-leaves", "Washed with coffee", "Sprinkled rose water"], a:1},
-                {q:"What was used by Seibei to polish the gourds?", o:["Water", "Oil", "Sake (wine)", "Milk"], a:2},
-                {q:"Which type of gourd did Seibei like the most?", o:["Old and large", "Even and symmetrical", "Crooked and ugly", "Brightly painted"], a:1},
-                {q:"Seibei’s father and his friend were discussing a 'Bakin' gourd they had seen at the ________.", o:["museum", "agricultural show", "supermarket", "temple"], a:1},
-                {q:"Which subject was being taught when Seibei was caught polishing his gourd under the desk?", o:["Mathematics", "Science", "Ethics", "History"], a:2},
-                {q:"The Ethics teacher preferred ________ to gourds.", o:["reading books", "singing", "Kumo-emon (Naniwabushi)", "playing sports"], a:2},
-                {q:"The Ethics teacher became very angry because he considered his subject to be ________.", o:["useless", "very serious and important", "boring", "a waste of time"], a:1},
-                {q:"The Ethics teacher called Seibei an ________ for polishing gourds in class.", o:["idiot", "expert", "artist", "innocent boy"], a:0},
-                {q:"What did the angry teacher do with Seibei's confiscated gourd?", o:["Threw it away", "Kept it for himself", "Gave it to an old porter", "Returned it to Seibei"], a:2},
-                {q:"The old porter worked at the ________.", o:["hospital", "railway station", "school", "post office"], a:2},
-                {q:"The old porter sold Seibei's gourd to a curio dealer for:", o:["10 yen", "30 yen", "50 yen", "100 yen"], a:2},
-                {q:"Fifty yen was equivalent to the old porter's ________ salary.", o:["one month's", "two months'", "one year's", "ten years'"], a:2},
-                {q:"The curio dealer later sold that same gourd to a wealthy collector for:", o:["200 yen", "400 yen", "600 yen", "800 yen"], a:2},
-                {q:"Did the old porter ever tell anyone about the 50 yen he got?", o:["Yes, to the teacher", "Yes, to Seibei", "No, he kept it a secret", "Yes, to the principal"], a:2},
-                {q:"The teacher came to Seibei's house to complain when his father was ________.", o:["sleeping", "out at the carpenter's shop", "eating food", "reading a newspaper"], a:1},
-                {q:"What did Seibei's mother do when the teacher came to complain?", o:["She argued with him", "She offered him tea", "She muttered apologies and sobbed", "She ignored him"], a:2},
-                {q:"What did Seibei's father do when he heard about the incident?", o:["He laughed", "He grabbed Seibei and beat him", "He scolded the teacher", "He bought him more gourds"], a:1},
-                {q:"Seibei's father told him, \"You're absolutely ________!\"", o:["brilliant", "useless", "lazy", "crazy"], a:1},
-                {q:"With what did Seibei's father smash the remaining gourds?", o:["A stone", "A heavy stick", "A hammer", "An iron rod"], a:2},
-                {q:"What was Seibei’s reaction when his father smashed his gourds?", o:["He cried loudly", "He turned pale and stayed silent", "He fought with his father", "He ran away from home"], a:1},
-                {q:"Seibei found the five-inch gourd to be very ________.", o:["ugly", "ordinary", "expensive", "beautiful and well-shaped"], a:3},
-                {q:"Seibei would carefully wipe his gourds with a ________.", o:["silk cloth", "wet towel", "hot towel", "dry paper"], a:2},
-                {q:"After his father destroyed his gourds, Seibei is now engrossed in his new hobby of:", o:["playing music", "reading books", "painting pictures", "playing cricket"], a:2},
-                {q:"Does Seibei's father support his new hobby of painting?", o:["Yes, he bought him colours", "No, he scolds him for painting too", "He doesn't know about it", "He sells his paintings"], a:1},
-                {q:"'The Artist' beautifully portrays the:", o:["political system of Japan", "world of a talented child", "life of old people", "importance of education"], a:1},
-                {q:"The teacher thought that polishing gourds was an ________ pastime for a boy.", o:["creative", "effeminate", "brave", "intelligent"], a:1},
-                {q:"The word 'confiscated' in the chapter means:", o:["rewarded", "taken away by authority", "decorated", "hidden safely"], a:1},
-                {q:"The word 'curio' in the chapter refers to:", o:["a rare and unusual object", "a type of fruit", "a Japanese dress", "a musical instrument"], a:0},
-                {q:"The story 'The Artist' revolves around the theme of:", o:["war and peace", "crushing of a child's artistic potential", "importance of money", "school discipline"], a:1},
-                {q:"The story is a harsh critique on the ________ of teachers and parents.", o:["kindness", "poverty", "traditional and narrow mindset", "intelligence"], a:2},
-                {q:"Seibei examined the gourds on the ________ of the town.", o:["beaches", "streets", "roofs", "farms"], a:1},
-                {q:"Shiga Naoya is known for his ________ style of writing.", o:["complex", "clear and simple", "poetic", "humorous"], a:1},
-                {q:"Did Seibei ever know that his confiscated gourd was sold for 600 yen?", o:["Yes, immediately", "Yes, after a year", "No, he never found out", "Yes, his father told him"], a:2},
-                {q:"The old woman asked for _______ sen initially for the gourd.", o:["5", "10", "15", "20"], a:1},
-                {q:"Seibei's father said that a boy like him would never ________.", o:["pass his exams", "get anywhere in the world", "become an artist", "make money"], a:1},
-                {q:"Shiga Naoya wrote mostly about ________.", o:["magic and fantasy", "Japanese people and their psychology", "science fiction", "historical wars"], a:1},
-                {q:"\"The Artist\" highlights how adult ignorance can destroy ________.", o:["school property", "a child's natural talent", "family peace", "a teacher's reputation"], a:1}
-            ],
-            
-            math: [
-                {q:"|adj A| (2×2 आव्यूह) =", o:["2|A|", "|A|", "|A|^2", "|A|^3"], a:1},
-                {q:"det(A^-1) =", o:["det(A)", "1 / det(A)", "1", "0"], a:1},
-                {q:"|adj A| (3×3 आव्यूह) =", o:["|A|", "|A|^2", "|A|^3", "3|A|"], a:1},
-                {q:"[1 2] × [[1],[2]] =", o:["[5]", "[[5,0],[0,5]]", "[14]", "कोई नहीं"], a:0}
-            ],
-            
-            chemistry: [
-                {q:"फैराडे का विद्युत अपघटन नियम निम्न में से किससे सम्बंधित है?", o:["धनायन के परमाणु भार से", "ऋणायन के परमाणु भार से", "इलेक्ट्रोलाइट के समतुल्य भार से", "इनमे से कोई नहीं"], a:2},
-                {q:"गैल्वेनिक सेल में एनोड होता है:", o:["ऋणात्मक इलेक्ट्रोड", "धनात्मक इलेक्ट्रोड", "उदासीन इलेक्ट्रोड", "कोई नहीं"], a:0}
-            ]
+            physics: {
+                title: "भौतिकी (Physics)",
+                btnClass: "btn-phy",
+                chapters: {
+                    current_electricity: {
+                        name: "1. विद्युत धारा (Current Electricity)",
+                        questions: [
+                            {q:"विद्युत धारा का SI मात्रक है", o:["वोल्ट", "कूलॉम", "ओम", "एम्पियर"], a:3},
+                            {q:"विद्युत धारा एक राशि है", o:["ध्रुवीय सदिश", "टेन्सर", "अदिश", "सदिश"], a:2},
+                            {q:"ओम के नियम में V/I नियतांक को कहते हैं", o:["प्रतिरोधकता", "प्रतिरोध", "चालकता", "धारिता"], a:1},
+                            {q:"प्रतिरोधकता (ρ) का SI मात्रक है", o:["म्हो", "ओम-मीटर", "ओम/मीटर", "ओम"], a:1},
+                            {q:"चालकता का SI मात्रक है", o:["सीमेन", "वोल्ट", "ओम-मीटर", "ओम"], a:0}
+                        ]
+                    },
+                    electrostatics: {
+                        name: "2. स्थिरवैद्युतिकी (Electrostatics)",
+                        questions: [
+                            {q:"आवेश का SI मात्रक क्या होता है?", o:["एम्पियर", "कूलॉम", "वोल्ट", "फैराडे"], a:1},
+                            {q:"विद्युत क्षेत्र की तीव्रता का SI मात्रक है:", o:["N/C", "C/N", "J/C", "N-m"], a:0}
+                        ]
+                    }
+                }
+            },
+
+            english: {
+                title: "अंग्रेजी (English)",
+                btnClass: "btn-eng",
+                chapters: {
+                    the_artist: {
+                        name: "1. The Artist (Prose)",
+                        questions: [
+                            {q:"Who is the author of the prose piece 'The Artist'?", o:["Pearl S. Buck", "H. E. Bates", "Shiga Naoya", "Anton Chekhov"], a:2},
+                            {q:"Shiga Naoya is a celebrated ________ short story writer.", o:["Chinese", "Indian", "American", "Japanese"], a:3},
+                            {q:"Shiga Naoya was born in the year _____ and died in _____.", o:["1883, 1971", "1890, 1965", "1872, 1950", "1901, 1969"], a:0},
+                            {q:"The main character of the story 'The Artist' is:", o:["Benjy", "Seibei", "Nanukaka", "Lomov"], a:1},
+                            {q:"Seibei was a ________ year old boy.", o:["ten", "eleven", "twelve", "thirteen"], a:2},
+                            {q:"Seibei was passionately interested in collecting:", o:["stamps", "coins", "gourds", "marbles"], a:2},
+                            {q:"Where did Seibei study?", o:["High school", "Primary school", "Middle school", "College"], a:1},
+                            {q:"Seibei lived in a ________ town.", o:["harbor", "mountain", "desert", "forest"], a:0},
+                            {q:"It took only _______ minutes to walk from one end of the town to the other.", o:["10", "20", "30", "40"], a:1},
+                            {q:"Seibei’s father worked at a ________ shop.", o:["blacksmith's", "tailor's", "carpenter's", "goldsmith's"], a:2},
+                            {q:"How much did Seibei pay to buy the beautiful five-inch gourd from the old woman?", o:["5 sen", "10 sen", "20 sen", "50 sen"], a:1},
+                            {q:"The old woman was selling ________ at her stall.", o:["vegetables", "dried persimmons and oranges", "fresh fish", "sweets"], a:1},
+                            {q:"What did Seibei use to extract the seeds from the gourds?", o:["A knife", "A spoon", "A needle", "A small awl"], a:3},
+                            {q:"What did he do to get rid of the unpleasant smell of the gourd?", o:["Applied perfume", "Poured in tea-leaves", "Washed with coffee", "Sprinkled rose water"], a:1},
+                            {q:"What was used by Seibei to polish the gourds?", o:["Water", "Oil", "Sake (wine)", "Milk"], a:2},
+                            {q:"Which type of gourd did Seibei like the most?", o:["Old and large", "Even and symmetrical", "Crooked and ugly", "Brightly painted"], a:1},
+                            {q:"Seibei’s father and his friend were discussing a 'Bakin' gourd they had seen at the ________.", o:["museum", "agricultural show", "supermarket", "temple"], a:1},
+                            {q:"Which subject was being taught when Seibei was caught polishing his gourd under the desk?", o:["Mathematics", "Science", "Ethics", "History"], a:2},
+                            {q:"The Ethics teacher preferred ________ to gourds.", o:["reading books", "singing", "Kumo-emon (Naniwabushi)", "playing sports"], a:2},
+                            {q:"The Ethics teacher became very angry because he considered his subject to be ________.", o:["useless", "very serious and important", "boring", "a waste of time"], a:1},
+                            {q:"The Ethics teacher called Seibei an ________ for polishing gourds in class.", o:["idiot", "expert", "artist", "innocent boy"], a:0},
+                            {q:"What did the angry teacher do with Seibei's confiscated gourd?", o:["Threw it away", "Kept it for himself", "Gave it to an old porter", "Returned it to Seibei"], a:2},
+                            {q:"The old porter worked at the ________.", o:["hospital", "railway station", "school", "post office"], a:2},
+                            {q:"The old porter sold Seibei's gourd to a curio dealer for:", o:["10 yen", "30 yen", "50 yen", "100 yen"], a:2},
+                            {q:"Fifty yen was equivalent to the old porter's ________ salary.", o:["one month's", "two months'", "one year's", "ten years'"], a:2},
+                            {q:"The curio dealer later sold that same gourd to a wealthy collector for:", o:["200 yen", "400 yen", "600 yen", "800 yen"], a:2},
+                            {q:"Did the old porter ever tell anyone about the 50 yen he got?", o:["Yes, to the teacher", "Yes, to Seibei", "No, he kept it a secret", "Yes, to the principal"], a:2},
+                            {q:"The teacher came to Seibei's house to complain when his father was ________.", o:["sleeping", "out at the carpenter's shop", "eating food", "reading a newspaper"], a:1},
+                            {q:"What did Seibei's mother do when the teacher came to complain?", o:["She argued with him", "She offered him tea", "She muttered apologies and sobbed", "She ignored him"], a:2},
+                            {q:"What did Seibei's father do when he heard about the incident?", o:["He laughed", "He grabbed Seibei and beat him", "He scolded the teacher", "He bought him more gourds"], a:1},
+                            {q:"Seibei's father told him, \"You're absolutely ________!\"", o:["brilliant", "useless", "lazy", "crazy"], a:1},
+                            {q:"With what did Seibei's father smash the remaining gourds?", o:["A stone", "A heavy stick", "A hammer", "An iron rod"], a:2},
+                            {q:"What was Seibei’s reaction when his father smashed his gourds?", o:["He cried loudly", "He turned pale and stayed silent", "He fought with his father", "He ran away from home"], a:1},
+                            {q:"Seibei found the five-inch gourd to be very ________.", o:["ugly", "ordinary", "expensive", "beautiful and well-shaped"], a:3},
+                            {q:"Seibei would carefully wipe his gourds with a ________.", o:["silk cloth", "wet towel", "hot towel", "dry paper"], a:2},
+                            {q:"After his father destroyed his gourds, Seibei is now engrossed in his new hobby of:", o:["playing music", "reading books", "painting pictures", "playing cricket"], a:2},
+                            {q:"Does Seibei's father support his new hobby of painting?", o:["Yes, he bought him colours", "No, he scolds him for painting too", "He doesn't know about it", "He sells his paintings"], a:1},
+                            {q:"'The Artist' beautifully portrays the:", o:["political system of Japan", "world of a talented child", "life of old people", "importance of education"], a:1},
+                            {q:"The teacher thought that polishing gourds was an ________ pastime for a boy.", o:["creative", "effeminate", "brave", "intelligent"], a:1},
+                            {q:"The word 'confiscated' in the chapter means:", o:["rewarded", "taken away by authority", "decorated", "hidden safely"], a:1},
+                            {q:"The word 'curio' in the chapter refers to:", o:["a rare and unusual object", "a type of fruit", "a Japanese dress", "a musical instrument"], a:0},
+                            {q:"The story 'The Artist' revolves around the theme of:", o:["war and peace", "crushing of a child's artistic potential", "importance of money", "school discipline"], a:1},
+                            {q:"The story is a harsh critique on the ________ of teachers and parents.", o:["kindness", "poverty", "traditional and narrow mindset", "intelligence"], a:2},
+                            {q:"Seibei examined the gourds on the ________ of the town.", o:["beaches", "streets", "roofs", "farms"], a:1},
+                            {q:"Shiga Naoya is known for his ________ style of writing.", o:["complex", "clear and simple", "poetic", "humorous"], a:1},
+                            {q:"Did Seibei ever know that his confiscated gourd was sold for 600 yen?", o:["Yes, immediately", "Yes, after a year", "No, he never found out", "Yes, his father told him"], a:2},
+                            {q:"The old woman asked for _______ sen initially for the gourd.", o:["5", "10", "15", "20"], a:1},
+                            {q:"Seibei's father said that a boy like him would never ________.", o:["pass his exams", "get anywhere in the world", "become an artist", "make money"], a:1},
+                            {q:"Shiga Naoya wrote mostly about ________.", o:["magic and fantasy", "Japanese people and their psychology", "science fiction", "historical wars"], a:1},
+                            {q:"\"The Artist\" highlights how adult ignorance can destroy ________.", o:["school property", "a child's natural talent", "family peace", "a teacher's reputation"], a:1}
+                        ]
+                    },
+                    indian_civilization: {
+                        name: "2. Indian Civilization and Culture",
+                        questions: [
+                            {q:"Who wrote 'Indian Civilization and Culture'?", o:["Dr. Zakir Hussain", "Mahatma Gandhi", "Manohar Malgaonkar", "Bertrand Russell"], a:1},
+                            {q:"Mahatma Gandhi was born in:", o:["1869", "1875", "1889", "1857"], a:0}
+                        ]
+                    }
+                }
+            },
+
+            math: {
+                title: "गणित (Mathematics)",
+                btnClass: "btn-math",
+                chapters: {
+                    matrices: {
+                        name: "1. आव्यूह (Matrices)",
+                        questions: [
+                            {q:"|adj A| (2×2 आव्यूह) =", o:["2|A|", "|A|", "|A|^2", "|A|^3"], a:1},
+                            {q:"det(A^-1) =", o:["det(A)", "1 / det(A)", "1", "0"], a:1},
+                            {q:"|adj A| (3×3 आव्यूह) =", o:["|A|", "|A|^2", "|A|^3", "3|A|"], a:1},
+                            {q:"[1 2] × [[1],[2]] =", o:["[5]", "[[5,0],[0,5]]", "[14]", "कोई नहीं"], a:0}
+                        ]
+                    },
+                    differentiation: {
+                        name: "2. अवकलन (Differentiation)",
+                        questions: [
+                            {q:"d/dx (sin x) =", o:["cos x", "-cos x", "tan x", "sec x"], a:0},
+                            {q:"d/dx (e^x) =", o:["x e^(x-1)", "e^x", "log x", "1/x"], a:1}
+                        ]
+                    }
+                }
+            },
+
+            chemistry: {
+                title: "रसायन (Chemistry)",
+                btnClass: "btn-chem",
+                chapters: {
+                    electrochemistry: {
+                        name: "1. वैद्युत रसायन (Electrochemistry)",
+                        questions: [
+                            {q:"फैराडे का विद्युत अपघटन नियम निम्न में से किससे सम्बंधित है?", o:["धनायन के परमाणु भार से", "ऋणायन के परमाणु भार से", "इलेक्ट्रोलाइट के समतुल्य भार से", "इनमे से कोई नहीं"], a:2},
+                            {q:"गैल्वेनिक सेल में एनोड होता है:", o:["ऋणात्मक इलेक्ट्रोड", "धनात्मक इलेक्ट्रोड", "उदासीन इलेक्ट्रोड", "कोई नहीं"], a:0}
+                        ]
+                    },
+                    solutions: {
+                        name: "2. विलयन (Solutions)",
+                        questions: [
+                            {q:"मोलरता (Molarity) की इकाई क्या होती है?", o:["mol/kg", "mol/L", "g/L", "कोई नहीं"], a:1},
+                            {q:"निम्न में से कौन ताप पर निर्भर नहीं करता है?", o:["मोलरता", "नॉर्मलता", "मोललता (Molality)", "फॉर्मलता"], a:2}
+                        ]
+                    }
+                }
+            }
         };
 
         var quizQuestions = [];
         var activeIdx = 0;
         var totalScore = 0;
+        var currentSubjectKey = "";
         var currentSubjectTitle = "";
+        var currentSubSubjectTitle = "";
         var studentNameVal = "";
         var timerInterval;
 
-        function runSubject(subjectKey) {
+        // स्टेप 1: मुख्य विषय चुनने पर उसके Sub-Subjects दिखाना
+        function openSubSubjects(subjectKey) {
             var nameInput = document.getElementById("txtName").value.trim();
             if (nameInput === "") {
-                alert("कृपया टेस्ट शुरू करने से पहले अपना नाम दर्ज करें!");
+                alert("कृपया आगे बढ़ने से पहले अपना नाम दर्ज करें!");
                 return;
             }
 
             studentNameVal = nameInput;
-            quizQuestions = testData[subjectKey];
-
-            if(!quizQuestions || quizQuestions.length === 0) {
-                alert("इस विषय के प्रश्न अभी उपलब्ध नहीं हैं!");
-                return;
-            }
-
-            if(subjectKey === 'physics') currentSubjectTitle = "भौतिकी (Physics)";
-            else if(subjectKey === 'english') currentSubjectTitle = "English (The Artist)";
-            else if(subjectKey === 'math') currentSubjectTitle = "गणित (Math)";
-            else if(subjectKey === 'chemistry') currentSubjectTitle = "रसायन (Chemistry)";
-
-            document.getElementById("screenLogin").style.display = "none";
-            document.getElementById("screenQuiz").style.display = "block";
-
-            activeIdx = 0;
-            totalScore = 0;
-            startTimer();
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            if (activeIdx >= quizQuestions.length) {
-                showResult();
-                return;
-            }
-
-            var qData = quizQuestions[activeIdx];
-            var totalQ = quizQuestions.length;
-
-            document.getElementById("txtQIndex").innerText = "प्रश्न: " + (activeIdx + 1) + " / " + totalQ;
-            document.getElementById("barProgress").style.width = ((activeIdx / totalQ) * 100) + "%";
-            document.getElementById("txtQuestion").innerText = qData.q;
-
-            var optionsHtml = "";
-            for (var i = 0; i < qData.o.length; i++) {
-                optionsHtml += '<button class="opt-btn" onclick="checkAnswer(' + i + ', ' + qData.a + ', this)">' + qData.o[i] + '</button>';
-            }
-            document.getElementById("boxOptions").innerHTML = optionsHtml;
-        }
-
-        function checkAnswer(selectedIdx, correctIdx, btnElement) {
-            var allBtns = document.getElementById("boxOptions").getElementsByTagName("button");
-            
-            for (var i = 0; i < allBtns.length; i++) {
-                allBtns[i].disabled = true;
-                if (i === correctIdx) {
-                    allBtns[i].classList.add("correct");
-                }
-            }
-
-            if (selectedIdx === correctIdx) {
-                totalScore++;
-            } else {
-                btnElement.classList.add("wrong");
-            }
-
-            setTimeout(function() {
-                activeIdx++;
-                loadQuestion();
-            }, 1000); // 1 सेकंड बाद अगला सवाल
-        }
-
-        function showResult() {
-            clearInterval(timerInterval);
-            document.getElementById("screenQuiz").style.display = "none";
-            document.getElementById("screenResult").style.display = "block";
-            
-            document.getElementById("txtScore").innerText = totalScore + " / " + quizQuestions.length;
-            document.getElementById("resName").innerText = studentNameVal;
-            document.getElementById("resSubject").innerText = currentSubjectTitle;
-            
-            var today = new Date();
-            document.getElementById("resDate").innerText = today.toLocaleDateString('en-IN');
-            
-            var percent = (totalScore / quizQuestions.length) * 100;
-            document.getElementById("resPercent").innerText = percent.toFixed(2);
-        }
-
-        function startTimer() {
-            var timeLeft = 50 * 60; // 50 मिनट का टाइमर
-            timerInterval = setInterval(function() {
-                timeLeft--;
-                var m = Math.floor(timeLeft / 60);
-                var s = timeLeft % 60;
-                document.getElementById("txtTimer").innerText = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
-                
-                if (timeLeft <= 0) {
-                    showResult();
-                }
-            }, 1000);
-        }
-    </script>
-</body>
-</html>
+            currentSubjectKey = subjectKey;
+            var subjectObj = testData[subjec
