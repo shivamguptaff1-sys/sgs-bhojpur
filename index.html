@@ -93,7 +93,6 @@
     </div>
 
     <script>
-        // सभी विषय और उनके अंदर के Sub-Subjects (Chapters)
         var testData = {
             physics: {
                 title: "भौतिकी (Physics)",
@@ -242,7 +241,7 @@
         var studentNameVal = "";
         var timerInterval;
 
-        // स्टेप 1: मुख्य विषय चुनने पर उसके Sub-Subjects दिखाना
+        // स्टेप 1: मुख्य विषय चुनने पर उसके अध्याय (Chapters) दिखाना
         function openSubSubjects(subjectKey) {
             var nameInput = document.getElementById("txtName").value.trim();
             if (nameInput === "") {
@@ -252,4 +251,5 @@
 
             studentNameVal = nameInput;
             currentSubjectKey = subjectKey;
-            var subjectObj = testData[subjec
+            var subjectObj = testData[subjectKey];
+            currentSubjectTitle = subjectObj.tit
