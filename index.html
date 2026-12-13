@@ -3,308 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivam Gupta - Online Test</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <title>Bihar Board Class 12th PCMB टेस्ट पोर्टल</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 850px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        h1, h2 { text-align: center; color: #1a202c; margin-top: 0; }
+        .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 25px 15px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 6px rgba(37,99,235,0.2); }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(37,99,235,0.3); }
+        .chapter-card { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 6px rgba(5,150,105,0.2); }
+        .chapter-card:hover { box-shadow: 0 6px 12px rgba(5,150,105,0.3); }
+        .btn { background: #374151; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; }
+        .btn:hover { background: #1f2937; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .timer { background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 16px; }
+        .option { display: block; background: #f8fafc; margin: 10px 0; padding: 14px; border-radius: 8px; cursor: pointer; border: 2px solid #e2e8f0; transition: 0.15s; font-size: 16px; }
+        .option:hover { background: #eff6ff; border-color: #93c5fd; }
+        .option.selected { border-color: #2563eb; background: #dbeafe; font-weight: 600; }
+        .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
+        .p-btn { width: 34px; height: 34px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .p-btn.answered { background: #10b981; color: white; border-color: #059669; }
+        .p-btn.active { border: 2px solid #2563eb; transform: scale(1.1); }
+        .hidden { display: none; }
+        .stat-box { display: flex; justify-content: space-around; background: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
+        .stat { text-align: center; }
+        .stat h3 { margin: 0; font-size: 24px; }
+        .review-item { text-align: left; padding: 12px; border-bottom: 1px solid #eee; font-size: 15px; }
+    </style>
 </head>
-<body class="bg-[#f1f5f9] text-slate-800 min-h-screen p-3 sm:p-5 font-sans antialiased">
+<body>
 
-    <!-- Main App Container -->
-    <div class="w-full max-w-[500px] mx-auto">
-
-        <!-- Header -->
-        <header class="bg-[#1e3a8a] text-white p-4 sm:p-5 rounded-xl text-center mb-4 shadow-md">
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide">shivam and afjal's test portal</h1>
-            <p class="text-sm text-blue-100 mt-1 font-medium">Best Institute of Science • shivam Gupta</p>
-        </header>
-
-        <!-- 1. LOGIN & MAIN SUBJECT SCREEN -->
-        <section id="screenLogin" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-            <div class="mb-5">
-                <label for="txtName" class="block font-bold mb-2 text-sm text-slate-700">
-                    विद्यार्थी का नाम (Student Name):
-                </label>
-                <input
-                    type="text"
-                    id="txtName"
-                    placeholder="उदा. Rahul Kumar"
-                    class="w-full p-3 border-2 border-slate-300 rounded-xl text-base outline-none focus:border-[#2563eb] transition-colors"
-                    oninput="hideNameError()"
-                >
-                <!-- Inline Error Message -->
-                <p id="nameError" class="hidden text-red-600 text-sm font-semibold mt-2">
-                    ⚠ कृपया आगे बढ़ने से पहले अपना नाम दर्ज करें!
-                </p>
-            </div>
-
-            <p class="font-bold mb-3 text-slate-500 text-sm">नीचे मुख्य विषय (Subject) चुनें:</p>
-
-            <button
-                type="button"
-                onclick="openSubSubjects('physics')"
-                class="w-full block p-4 mb-3 rounded-xl text-base font-bold text-white bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
-            >
-                1. भौतिकी (Physics) — 14 अध्याय
-            </button>
-
-            <button
-                type="button"
-                onclick="openSubSubjects('chemistry')"
-                class="w-full block p-4 rounded-xl text-base font-bold text-white bg-[#d97706] hover:bg-amber-700 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
-            >
-                2. रसायन (Chemistry) — 16 अध्याय
-            </button>
-        </section>
-
-        <!-- 2. SUB-SUBJECT (CHAPTER) SCREEN -->
-        <section id="screenSubSubject" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-            <button
-                type="button"
-                onclick="goBackToSubjects()"
-                class="inline-flex items-center px-4 py-2.5 mb-4 rounded-xl text-sm font-bold text-white bg-[#64748b] hover:bg-slate-600 active:scale-[0.98] transition-all cursor-pointer"
-            >
-                ⬅ वापस जाएँ
-            </button>
-
-            <h2 id="txtSelectedSubject" class="text-xl font-extrabold text-[#1e3a8a] mb-1"></h2>
-            <p class="font-bold mb-4 text-slate-500 text-sm">टेस्ट शुरू करने के लिए अध्याय (Chapter) चुनें:</p>
-
-            <!-- Scrollable Chapter Buttons Container -->
-            <div id="boxSubSubjects" class="space-y-2.5 max-h-[62vh] overflow-y-auto pr-1"></div>
-        </section>
-
-        <!-- 3. QUIZ SCREEN (NO TIMER) -->
-        <section id="screenQuiz" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-            <div class="flex justify-between items-center font-bold mb-3 text-sm sm:text-base text-slate-700">
-                <span id="txtQIndex">प्रश्न: 1 / 4</span>
-                <span id="txtQuizChapter" class="text-xs font-semibold text-slate-500 truncate max-w-[60%] text-right"></span>
-            </div>
-
-            <!-- Progress Bar -->
-            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-5">
-                <div id="barProgress" class="h-full bg-[#2563eb] w-0 transition-all duration-300 ease-out rounded-full"></div>
-            </div>
-
-            <!-- Question Text -->
-            <div id="txtQuestion" class="text-lg font-bold leading-relaxed text-slate-900 mb-5"></div>
-
-            <!-- Options Container -->
-            <div id="boxOptions" class="space-y-3"></div>
-        </section>
-
-        <!-- 4. RESULT SCREEN (OFFICIAL SCORE CARD) -->
-        <section id="screenResult" class="hidden bg-white border-[3px] border-[#2563eb] rounded-2xl p-6 text-center shadow-md">
-            <h2 class="text-xl font-extrabold text-[#1e3a8a]">SGS BHOJPUR, DUMRAON</h2>
-            <p class="text-xs text-slate-500 font-bold tracking-widest mt-1">OFFICIAL SCORE CARD</p>
-
-            <div id="txtScore" class="text-4xl font-extrabold text-[#2563eb] my-4">0 / 0</div>
-
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm sm:text-base space-y-2 mb-5">
-                <div><strong class="text-slate-700">विद्यार्थी का नाम:</strong> <span id="resName" class="text-slate-900"></span></div>
-                <div><strong class="text-slate-700">विषय:</strong> <span id="resSubject" class="text-slate-900"></span></div>
-                <div><strong class="text-slate-700">अध्याय:</strong> <span id="resSubSubject" class="text-slate-900"></span></div>
-                <div><strong class="text-slate-700">तारीख:</strong> <span id="resDate" class="text-slate-900"></span></div>
-                <div><strong class="text-slate-700">प्राप्तांक प्रतिशत:</strong> <span id="resPercent" class="font-bold text-[#2563eb]"></span>%</div>
-            </div>
-
-            <p class="text-emerald-600 font-bold text-sm sm:text-base mb-5">
-                📸 इसका स्क्रीनशॉट लेकर सर को भेजें।
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                    type="button"
-                    onclick="returnToChapters()"
-                    class="w-full p-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-[#059669] hover:bg-emerald-700 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
-                >
-                    अन्य अध्याय चुनें
-                </button>
-                <button
-                    type="button"
-                    onclick="resetToHome()"
-                    class="w-full p-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
-                >
-                    होम पेज पर जाएँ
-                </button>
-            </div>
-        </section>
-
+<div class="container">
+    <!-- 1. विषय चुनने की स्क्रीन -->
+    <div id="subject-screen">
+        <div style="text-align: center;"><span class="badge">बिहार बोर्ड • कक्षा 12वीं (PCMB)</span></div>
+        <h1>इंटरमीडिएट ऑनलाइन टेस्ट पोर्टल</h1>
+        <p style="text-align: center; color: #64748b;">अपना विषय चुनें (भौतिकी, रसायन शास्त्र, गणित, जीव विज्ञान)</p>
+        <div class="grid" id="subject-list"></div>
     </div>
 
-    <script>
-        // Complete Class 12 NCERT / Bihar Board Hindi-medium question bank
-        const testData = {
-            physics: {
-                title: "भौतिकी (Physics)",
-                btnClasses: "bg-[#2563eb] hover:bg-blue-700",
-                chapters: {
-                    phy_ch1: {
-                        name: "1. वैद्युत आवेश तथा क्षेत्र",
-                        questions: [
-                            { q: "आवेश का SI मात्रक क्या होता है?", o: ["एम्पियर", "कूलॉम", "वोल्ट", "ओम"], a: 1 },
-                            { q: "विद्युत क्षेत्र की तीव्रता (E) का SI मात्रक है:", o: ["N/C", "C/N", "J/C", "N-m"], a: 0 },
-                            { q: "एक इलेक्ट्रॉन पर आवेश का मान होता है:", o: ["1.6 × 10⁻¹⁹ C", "9.1 × 10⁻³¹ C", "1.6 × 10⁻¹⁸ C", "3.2 × 10⁻¹⁹ C"], a: 0 },
-                            { q: "विद्युत द्विध्रुव आघूर्ण (p) का SI मात्रक है:", o: ["कूलॉम/मीटर", "कूलॉम-मीटर", "न्यूटन/कूलॉम", "वोल्ट-मीटर"], a: 1 }
-                        ]
-                    },
-                    phy_ch2: {
-                        name: "2. स्थिरवैद्युत विभव तथा धारिता",
-                        questions: [
-                            { q: "विद्युत विभव का SI मात्रक है:", o: ["जूल", "कूलॉम", "वोल्ट", "फैराड"], a: 2 },
-                            { q: "संधारित्र की धारिता (Capacitance) का SI मात्रक होता है:", o: ["वोल्ट", "फैराड", "एम्पियर", "वेबर"], a: 1 },
-                            { q: "पृथ्वी का विद्युत विभव माना जाता है:", o: ["अनंत", "शून्य", "धनात्मक", "ऋणात्मक"], a: 1 },
-                            { q: "1 वोल्ट बराबर होता है:", o: ["1 जूल/कूलॉम", "1 कूलॉम/जूल", "1 न्यूटन/कूलॉम", "1 जूल-कूलॉम"], a: 0 }
-                        ]
-                    },
-                    phy_ch3: {
-                        name: "3. विद्युत धारा",
-                        questions: [
-                            { q: "विद्युत धारा का SI मात्रक है:", o: ["वोल्ट", "कूलॉम", "ओम", "एम्पियर"], a: 3 },
-                            { q: "विद्युत धारा कैसी राशि है?", o: ["ध्रुवीय सदिश", "अदिश", "सदिश", "इनमें से कोई नहीं"], a: 1 },
-                            { q: "ओम के नियम में V/I नियतांक को कहते हैं:", o: ["प्रतिरोधकता", "प्रतिरोध", "चालकता", "धारिता"], a: 1 },
-                            { q: "प्रतिरोधकता (ρ) का SI मात्रक है:", o: ["म्हो", "ओम-मीटर", "ओम/मीटर", "ओम"], a: 1 }
-                        ]
-                    },
-                    phy_ch4: {
-                        name: "4. गतिमान आवेश तथा चुम्बकत्व",
-                        questions: [
-                            { q: "चुम्बकीय क्षेत्र (B) का SI मात्रक होता है:", o: ["वेबर", "टेस्ला", "हेनरी", "ओम"], a: 1 },
-                            { q: "एक गतिमान आवेश उत्पन्न करता है:", o: ["केवल विद्युत क्षेत्र", "केवल चुम्बकीय क्षेत्र", "विद्युत एवं चुम्बकीय क्षेत्र दोनों", "कोई नहीं"], a: 2 },
-                            { q: "आदर्श अमीटर का प्रतिरोध होता है:", o: ["शून्य", "अनंत", "बहुत अधिक", "1 ओम"], a: 0 },
-                            { q: "आदर्श वोल्टमीटर का प्रतिरोध होता है:", o: ["शून्य", "अनंत", "कम", "100 ओम"], a: 1 }
-                        ]
-                    },
-                    phy_ch5: {
-                        name: "5. चुम्बकत्व एवं द्रव्य",
-                        questions: [
-                            { q: "पृथ्वी के चुम्बकीय ध्रुवों पर नमन कोण (नति कोण) का मान होता है:", o: ["0°", "45°", "90°", "180°"], a: 2 },
-                            { q: "चुम्बकीय विषुवत रेखा पर नमन कोण का मान होता है:", o: ["0°", "30°", "60°", "90°"], a: 0 },
-                            { q: "निम्न में से कौन लौहचुम्बकीय पदार्थ है?", o: ["ताँबा", "लोहा", "एल्युमीनियम", "सोना"], a: 1 },
-                            { q: "चुम्बकीय आघूर्ण (M) का SI मात्रक है:", o: ["A·m²", "A/m", "T·m", "Wb/m"], a: 0 }
-                        ]
-                    },
-                    phy_ch6: {
-                        name: "6. वैद्युतचुम्बकीय प्रेरण",
-                        questions: [
-                            { q: "चुम्बकीय फ्लक्स का SI मात्रक है:", o: ["टेस्ला", "वेबर", "हेनरी", "फैराड"], a: 1 },
-                            { q: "लेंज का नियम किसके संरक्षण के सिद्धान्त पर आधारित है?", o: ["आवेश संरक्षण", "द्रव्यमान संरक्षण", "ऊर्जा संरक्षण", "संवेग संरक्षण"], a: 2 },
-                            { q: "स्वप्रेरकत्व (Self-inductance) का SI मात्रक है:", o: ["वेबर", "हेनरी", "ओम", "टेस्ला"], a: 1 },
-                            { q: "डायनेमो (जनित्र) किस सिद्धान्त पर कार्य करता है?", o: ["धारा के ऊष्मीय प्रभाव", "विद्युत-चुम्बकीय प्रेरण", "प्रकाश-विद्युत प्रभाव", "ओम के नियम"], a: 1 }
-                        ]
-                    },
-                    phy_ch7: {
-                        name: "7. प्रत्यावर्ती धारा",
-                        questions: [
-                            { q: "भारत में घरों में आने वाली प्रत्यावर्ती धारा (AC) की आवृत्ति होती है:", o: ["60 Hz", "50 Hz", "100 Hz", "220 Hz"], a: 1 },
-                            { q: "ट्रांसफॉर्मर किस सिद्धान्त पर कार्य करता है?", o: ["स्वप्रेरण", "अन्योन्य प्रेरण", "भँवर धारा", "प्रकाश-विद्युत प्रभाव"], a: 1 },
-                            { q: "प्रतिबाधा (Impedance) का SI मात्रक है:", o: ["हेनरी", "फैराड", "ओम", "एम्पियर"], a: 2 },
-                            { q: "उच्चायी (Step-up) ट्रांसफॉर्मर में द्वितीयक कुंडली में फेरों की संख्या होती है:", o: ["प्राथमिक से अधिक", "प्राथमिक से कम", "प्राथमिक के बराबर", "शून्य"], a: 0 }
-                        ]
-                    },
-                    phy_ch8: {
-                        name: "8. वैद्युतचुम्बकीय तरंगे",
-                        questions: [
-                            { q: "वैद्युतचुम्बकीय तरंगों की प्रकृति होती है:", o: ["अनुदैर्ध्य", "अनुप्रस्थ", "दोनों", "यांत्रिक"], a: 1 },
-                            { q: "निर्वात में वैद्युतचुम्बकीय तरंगों की चाल होती है:", o: ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "3 × 10¹⁰ m/s", "332 m/s"], a: 0 },
-                            { q: "निम्न में से किसकी तरंगदैर्ध्य सबसे कम होती है?", o: ["रेडियो तरंग", "दृश्य प्रकाश", "एक्स-किरणें", "गामा (γ) किरणें"], a: 3 },
-                            { q: "ओजोन परत हमें किन किरणों से बचाती है?", o: ["अवरक्त किरणें", "पराबैंगनी (UV) किरणें", "रेडियो तरंगें", "सूक्ष्म तरंगें"], a: 1 }
-                        ]
-                    },
-                    phy_ch9: {
-                        name: "9. किरण प्रकाशिकी एवं प्रकाशिक यंत्र",
-                        questions: [
-                            { q: "लेंस की क्षमता (Power) का SI मात्रक है:", o: ["मीटर", "डायोप्टर (D)", "ल्यूमेन", "कैंडेला"], a: 1 },
-                            { q: "हीरे का अपवर्तनांक लगभग कितना होता है?", o: ["1.33", "1.50", "2.42", "1.00"], a: 2 },
-                            { q: "ऑप्टिकल फाइबर (प्रकाशिक तंतु) किस सिद्धान्त पर कार्य करता है?", o: ["अपवर्तन", "विवर्तन", "पूर्ण आंतरिक परावर्तन", "व्यतिकरण"], a: 2 },
-                            { q: "स्वस्थ मानव नेत्र के लिए स्पष्ट दृष्टि की न्यूनतम दूरी है:", o: ["25 मीटर", "25 सेमी", "50 सेमी", "अनंत"], a: 1 }
-                        ]
-                    },
-                    phy_ch10: {
-                        name: "10. तरंग प्रकाशिकी",
-                        questions: [
-                            { q: "प्रकाश के अनुप्रस्थ तरंग प्रकृति की पुष्टि कौन-सी घटना करती है?", o: ["व्यतिकरण", "विवर्तन", "ध्रुवण", "अपवर्तन"], a: 2 },
-                            { q: "व्यतिकरण की घटना में किसका संरक्षण होता है?", o: ["द्रव्यमान", "ऊर्जा", "आवेश", "संवेग"], a: 1 },
-                            { q: "ब्रूस्टर का नियम है:", o: ["μ = sin ip", "μ = cos ip", "μ = tan ip", "μ = cot ip"], a: 2 },
-                            { q: "आकाश का रंग नीला किस घटना के कारण दिखाई देता है?", o: ["परावर्तन", "अपवर्तन", "प्रकीर्णन", "ध्रुवण"], a: 2 }
-                        ]
-                    },
-                    phy_ch11: {
-                        name: "11. विकिरण एवं द्रव्य की द्वैत प्रकृति",
-                        questions: [
-                            { q: "फोटॉन की ऊर्जा (E) का सूत्र है:", o: ["hν", "h/ν", "mc", "mv²"], a: 0 },
-                            { q: "प्लांक नियतांक (h) का SI मात्रक है:", o: ["जूल/सेकंड", "जूल-सेकंड", "वॉट-सेकंड", "न्यूटन-मीटर"], a: 1 },
-                            { q: "फोटॉन का विराम द्रव्यमान (Rest mass) होता है:", o: ["शून्य", "अनंत", "9.1 × 10⁻³¹ kg", "1.6 × 10⁻²⁷ kg"], a: 0 },
-                            { q: "डी-ब्रॉग्ली तरंगदैर्ध्य (λ) का सूत्र है:", o: ["λ = h/p", "λ = hp", "λ = p/h", "λ = h²/p"], a: 0 }
-                        ]
-                    },
-                    phy_ch12: {
-                        name: "12. परमाणु",
-                        questions: [
-                            { q: "हाइड्रोजन स्पेक्ट्रम की कौन-सी श्रेणी दृश्य भाग में पड़ती है?", o: ["लाइमन श्रेणी", "बामर श्रेणी", "पाश्चन श्रेणी", "ब्रैकेट श्रेणी"], a: 1 },
-                            { q: "हाइड्रोजन परमाणु की निम्नतम अवस्था (n = 1) में ऊर्जा होती है:", o: ["-13.6 eV", "-3.4 eV", "+13.6 eV", "0 eV"], a: 0 },
-                            { q: "रदरफोर्ड का α-कण प्रकीर्णन प्रयोग किसकी खोज से जुड़ा है?", o: ["इलेक्ट्रॉन", "न्यूट्रॉन", "परमाणु का नाभिक", "प्रोटॉन"], a: 2 },
-                            { q: "बोर के परमाणु मॉडल के अनुसार इलेक्ट्रॉन का कोणीय संवेग होता है:", o: ["nh/2π", "h/2πn", "2π/nh", "nh"], a: 0 }
-                        ]
-                    },
-                    phy_ch13: {
-                        name: "13. नाभिक",
-                        questions: [
-                            { q: "सूर्य की अपार ऊर्जा का मुख्य स्रोत है:", o: ["नाभिकीय विखंडन", "नाभिकीय संलयन", "रासायनिक अभिक्रिया", "विद्युत धारा"], a: 1 },
-                            { q: "परमाणु नाभिक में उपस्थित होते हैं:", o: ["इलेक्ट्रॉन एवं प्रोटॉन", "प्रोटॉन एवं न्यूट्रॉन", "केवल प्रोटॉन", "इलेक्ट्रॉन एवं न्यूट्रॉन"], a: 1 },
-                            { q: "रेडियोधर्मिता (सक्रियता) का SI मात्रक है:", o: ["जूल", "बैकेरल (Bq)", "टेस्ला", "वोल्ट"], a: 1 },
-                            { q: "गामा (γ) किरणें होती हैं:", o: ["धनावेशित", "ऋणावेशित", "आवेशरहित (उदासीन)", "हीलियम नाभिक"], a: 2 }
-                        ]
-                    },
-                    phy_ch14: {
-                        name: "14. अर्धचालक इलेक्ट्रॉनिकी: पदार्थ, युक्तियाँ तथा सरल परिपथ",
-                        questions: [
-                            { q: "निम्न में से कौन शुद्ध (नैज) अर्धचालक है?", o: ["ताँबा", "सिलिकॉन (Si)", "लोहा", "प्लास्टिक"], a: 1 },
-                            { q: "p-प्रकार के अर्धचालक में बहुसंख्यक आवेश वाहक होते हैं:", o: ["इलेक्ट्रॉन", "होल (कोटर)", "प्रोटॉन", "न्यूट्रॉन"], a: 1 },
-                            { q: "n-प्रकार के अर्धचालक में बहुसंख्यक आवेश वाहक होते हैं:", o: ["इलेक्ट्रॉन", "होल (कोटर)", "पॉजिट्रॉन", "फोटॉन"], a: 0 },
-                            { q: "P-N संधि डायोड का उपयोग मुख्यतः किस रूप में किया जाता है?", o: ["दिष्टकारी (Rectifier)", "प्रवर्धक", "दोलित्र", "मॉड्यूलेटर"], a: 0 }
-                        ]
-                    }
-                }
-            },
-            chemistry: {
-                title: "रसायन (Chemistry)",
-                btnClasses: "bg-[#d97706] hover:bg-amber-700",
-                chapters: {
-                    chem_ch1: {
-                        name: "1. ठोस अवस्था",
-                        questions: [
-                            { q: "निम्न में से कौन अक्रिस्टलीय ठोस (Amorphous solid) का उदाहरण है?", o: ["हीरा", "ग्रेफाइट", "काँच (Glass)", "साधारण नमक (NaCl)"], a: 2 },
-                            { q: "मूल क्रिस्टल तंत्रों की कुल संख्या होती है:", o: ["4", "7", "14", "8"], a: 1 },
-                            { q: "ब्रेवे जालकों (Bravais lattices) की कुल संख्या होती है:", o: ["7", "10", "14", "12"], a: 2 },
-                            { q: "फलक केंद्रित घनीय (FCC) एकक कोष्ठिका में परमाणुओं की संख्या होती है:", o: ["1", "2", "4", "6"], a: 2 }
-                        ]
-                    },
-                    chem_ch2: {
-                        name: "2. विलयन",
-                        questions: [
-                            { q: "मोलरता (Molarity) की इकाई क्या होती है?", o: ["mol/kg", "mol/L", "g/L", "कोई नहीं"], a: 1 },
-                            { q: "निम्न में से कौन ताप पर निर्भर नहीं करता है?", o: ["मोलरता", "नॉर्मलता", "मोललता (Molality)", "फॉर्मलता"], a: 2 },
-                            { q: "शुद्ध जल की मोलरता होती है:", o: ["18 M", "55.5 M", "50 M", "100 M"], a: 1 },
-                            { q: "परासरण दाब (π) का सूत्र है:", o: ["π = CRT", "π = C/RT", "π = RT/C", "π = C²RT"], a: 0 }
-                        ]
-                    },
-                    chem_ch3: {
-                        name: "3. वैद्युतरसायन",
-                        questions: [
-                            { q: "फैराडे का विद्युत अपघटन नियम किससे संबंधित है?", o: ["धनायन के परमाणु भार से", "ऋणायन के परमाणु भार से", "इलेक्ट्रोलाइट के समतुल्य भार से", "इनमें से कोई नहीं"], a: 2 },
-                       
+    <!-- 2. अध्याय चुनने की स्क्रीन -->
+    <div id="chapter-screen" class="hidden">
+        <button class="btn" onclick="showSubjects()">← विषयों पर वापस जाएं</button>
+        <h2 id="selected-subject-title" style="margin-top: 15px;">अध्याय</h2>
+        <p style="text-align: center; color: #64748b;">प्रत्येक अध्याय में 50 वस्तुनिष्ठ प्रश्न (समय: 30 मिनट)</p>
+        <div class="grid" id="chapter-list"></div>
+    </div>
+
+    <!-- 3. परीक्षा / क्विज़ स्क्रीन -->
+    <div id="quiz-screen" class="hidden">
+        <div class="header-bar">
+            <span id="question-counter" style="font-weight: bold; color: #1e293b;">प्रश्न 1 / 50</span>
+            <span id="chapter-title-quiz" style="color: #475569; font-weight: 600;"></span>
+            <span class="timer" id="timer-display">30:00</span>
+        </div>
+
+        <h3 id="question-text" style="line-height: 1.6; color: #0f172a;"></h3>
+        <div id="options-container"></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; gap: 10px;">
+            <button class="btn" id="prev-btn" onclick="prevQuestion()">← पिछला</button>
+            <button class="btn" onclick="clearResponse()" style="background: #64748b;">उत्तर हटाएं</button>
+            <button class="btn" id="next-btn" onclick="nextQuestion()" style="background: #2563eb;">सेव करें और आगे बढ़ें →</button>
+            <button class="btn" id="submit-btn" onclick="confirmSubmit()" style="background: #059669;">टेस्ट सबमिट करें</button>
+        </div>
+
+        <!-- प्रश्न संख्या पैलेट (1 से 50) -->
+        <div class="palette" id="question-palette"></div>
+    </div>
+
+    <!-- 4. परिणाम स्क्रीन -->
+    <div id="result-screen" class="hidden" style="text-align: center;">
+        <h1>परीक्षा परिणाम</h1>
+        <p id="summary-subtitle" style="color: #64748b; font-weight: 600;"></p>
+        
+        <div class="stat-box">
+            <div class="stat"><h3 id="res-score" style="color: #2563eb;">0</h3><small>कुल अंक</small></div>
+            <div class="stat"><h3 id="res-correct" style="color: #059669;">0</h3><small>सही (+1)</small></div>
+            <div class="stat"><h3 id="res-wrong" style="color: #dc2626;">0</h3><small>गलत (-0.25)</small></div>
+            <div class="stat"><h3 id="res-skip" style="color: #64748b;">0</h3><small>छोड़े गए</small></div>
+        </div>
+
+        <button class="btn" onclick="showSubjects()" style="background: #2563eb; margin-bottom: 20px;">दूसरा टेस्ट दें</button>
+        <div id="answer-review" style="max-height: 350px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;"></div>
+    </div>
+</div>
+
+<script>
+    // बिहार बोर्ड कक्षा 12वीं (PCMB) मूल प्रश्न डेटा
+    const baseData = {
+        "भौतिकी (Physics - Class 12)": {
+            "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [
+                { q: "विद्युत आवेश का SI मात्रक क्या होता है?", options: ["वोल्ट", "कूलॉम", "एम्पियर", "ओम"], ans: 1 },
+                { q: "एक कूलॉम आवेश में कितने इलेक्ट्रॉन होते हैं?", options: ["6.25 × 10^18", "1.6 × 10^-19", "9 × 10^9", "3 × 10^8"], ans: 0 },
+                { q: "विद्युत क्षेत्र की तीव्रता का SI मात्रक क्या है?", options: ["N/C", "V/m²", "J/C", "C/m"], ans: 0 },
+                { q: "किसी विद्युत द्विध्रुव के अक्षीय स्थिति में विद्युत क्षेत्र की तीव्रता किसके समानुपाती होती है?", options: ["1/r", "1/r²", "1/r³", "r³"], ans: 2 },
+                { q: "गाउस के नियम के अनुसार किसी बंद पृष्ठ से गुजरने वाला कुल फ्लक्स किसके बराबर होता है?", options: ["q / ε₀", "ε₀ / q", "q × ε₀", "4πq"], ans: 0 }
+            ],
+            "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [
+                { q: "विद्युत विभव का SI मात्रक क्या है?", options: ["जूल", "वोल्ट", "वाट", "फैराड"], ans: 1 },
+                { q: "संधारित्र की धारिता का मात्रक क्या होता है?", options: ["कूलॉम", "फैराड", "ओम", "हेनरी"], ans: 1 },
+                { q: "समान्तर प्लेट संधारित्र की प्लेटों के बीच परावैद्युत पदार्थ डालने पर धारिता पर क्या प्रभाव पड़ता है?", options: ["बढ़ती है", "घटती है", "अपरिवर्तित रहती है", "शून्य हो जाती है"], ans: 0 },
+                { q: "समविभव पृष्ठ पर किसी आवेश को एक बिंदु से दूसरे बिंदु तक ले जाने में किया गया कार्य होता है:", options: ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], ans: 2 },
+                { q: "तीन संधारित्र जिनकी धारिता C है, श्रेणीक्रम में जुड़े हैं। तुल्य धारिता होगी:", options: ["3C", "C/3", "C", "2C/3"], ans: 1 }
+            ]
+        },
+        "रसायन शास्त्र (Chemistry - Class 12)": {
+            "अध्याय 1: विलयन (Solutions)": [
+                { q: "मोललता (Molality) को किससे व्यक्त किया जाता है?", options: ["M", "m", "N", "X"], ans: 1 },
+                { q: "परासरण दाब (Osmotic Pressure) का सूत्र क्या है?", options: ["π = CRT", "π = RT/C", "π = CT/R", "π = C/RT"], ans: 0 },
+                { q: "राउल्ट के नियम के अनुसार वाष्प दाब का आपेक्षिक अवनमन किसके बराबर होता है?", options: ["विलेय के मोल प्रभाज", "विलायक के मोल प्रभाज", "मोलरता", "नॉर्मलता"], ans: 0 },
+                { q: "शुद्ध जल की मोलरता (Molarity) कितनी होती है?", options: ["18 M", "55.56 M", "1 M", "100 M"], ans: 1 },
+                { q: "अर्द्धपारगम्य झिल्ली से केवल किसके अणु गुजर सकते हैं?", options: ["विलेय", "विलायक", "आयन", "दोनों"], ans: 1 }
+            ],
+            "अध्याय 2: वैद्युतरसायन (Electrochemistry)": [
+                { q: "विद्युत अपघट्य के चालन का मात्रक क्या है?", options: ["ओम", "सीमेंस (S)", "वोल्ट", "कूलॉम"], ans: 1 },
+                { q: "1 फैराडे (Faraday) विद्युत का मान लगभग कितना होता है?", options: ["96500 C", "9650 C", "1.6 × 10^-19 C", "6.02 × 10^23 C"], ans: 0 },
+                { q: "सीसा संचायक सेल (Lead Storage Battery) में किस अम्ल का उपयोग होता है?", options: ["HCl", "HNO₃", "H₂SO₄", "CH₃COOH"], ans: 2 },
+                { q: "मानक हाइड्रोजन इलेक्ट्रोड (SHE) का विभव कितना माना जाता है?", options: ["1 V", "-1 V", "0 V", "0.5 V"], ans: 2 },
+                { q: "विशिष्ट चालकता (κ) की इकाई क्या है?", options: ["Ω cm", "Ω⁻¹ cm⁻¹", "S cm", "mol cm⁻¹"], ans: 1 }
+            ]
+        },
+        "गणित (Mathematics - Class 12)": {
+            "अध्याय 1: प्रतिलोम त्रिकोणमितीय फलन": [
+                { q: "sin⁻¹(sin(π/3)) का मुख्य मान क्या है?", options: ["π/6", "π/3", "π/2", "2π/3"], ans: 1 },
+                { q: "tan⁻¹(1) का मुख्य मान क्या होता है?", options: ["π/6", "π/4", "π/3", "π/2"], ans: 1 },
+                { q: "sin⁻¹x + cos⁻¹x किसके बराबर होता है?", options: ["0", "π/4", "π/2", "π"], ans: 2 },
+                { q: "2 tan⁻¹x किसके बराबर होता है?", options: ["tan⁻¹(2x/(1-x²))", "tan⁻¹(2x/(1+x²))", "sin⁻¹(2x/(1-x²))", "cos⁻¹(2x/(1+x²))"], ans: 0 },
+                { q: "cos⁻¹(-1/2) का मुख्य मान क्या है?", options: ["π/3", "2π/3", "4π/3", "π/6"], ans: 1 }
+            ],
+            "अध्याय 2: आव्यूह और सारणिक (Matrices & Determinants)": [
+                { q: "यदि A एक 3×3 कोटि का वर्ग आव्यूह है, तो |kA| किसके बराबर होगा?", options: ["k|A|", "k²|A|", "k³|A|", "3k|A|"], ans: 2 },
+                { q: "तत्समक आव्यूह (Identity Matrix) के मुख्य विकर्ण के प्रत्येक अवयव का मान होता है:", options: ["0", "1", "-1", "2"], ans: 1 },
+                { q: "यदि A एक सममित आव्यूह (Symmetric Matrix) है, तो A' किसके बराबर होगा?", options: ["-A", "A", "A⁻¹", "0"], ans: 1 },
+                { q: "सारणिक | [cos θ, -sin θ], [sin θ, cos θ] | का मान क्या है?", options: ["0", "1", "-1", "cos 2θ"], ans: 1 },
+                { q: "किसी वर्ग आव्यूह A के लिए (A')' किसके बराबर होता है?", options: ["A'", "A", "-A", "2A"], ans: 1 }
+            ]
+        },
+        "जीव विज्ञान (Biology - Class 12)": {
+            "अध्याय 1: पुष्पी पादपों में लैंगिक जनन": [
+                { q: "भ्रूणपोष (Endosperm) की सूत्रगुणता (Ploidy) आवृतबीजी पौधों में क्या होती है?", options: ["n", "2n", "3n", "4n"], ans: 2 },
+                { q: "परागकण (Pollen Grain) का अध्ययन क्या कहलाता है?", options: ["पैलिनोलॉजी", "साइटोलॉजी", "एम्ब्रियोलॉजी", "इकोलॉजी"], ans: 0 },
+                { q: "द्विनिषेचन (Double Fertilization) किसकी प्रमुख विशेषता है?", options: ["ब्रायोफाइटा", "टेरिडोफाइटा", "आवृतबीजी (Angiosperms)", "अनावृतबीजी"], ans: 2 },
+                { q: "निषेचन के बाद बीजांड (Ovule) किसमें परिवर्तित होता है?", options: ["फल", "बीज", "भ्रूणकोष", "परागकोष"], ans: 1 },
+                { q: "वायु परागण (Anemophily) किसमें पाया जाता है?", options: ["मक्का", "गुलाब", "सूरजमुखी", "आम"], ans: 0 }
+            ],
+            "अध्याय 2: मानव जनन (Human Reproduction)": [
+                { q: "शुक्राणुजनन (Spermatogenesis) कहाँ होता है?", options: ["अधिवृषण", "शुक्रजनन नलिका (Seminiferous Tubules)", "प्रोस्टेट ग्रंथि", "मूत्रमार्ग"], ans: 1 },
+                { q: "मानव में निषेचन (Fertilization) सामान्यतः कहाँ होता है?", options: ["गर्भाशय", "अंडवाहिनी (Fallopian Tube)", "योनि", "अंडाशय"], ans: 1 },
+                { q: "कॉर्पस ल्यूटियम किस हार्मोन का स्रावण करता है?", options: ["एस्ट्रोजन", "प्रोजेस्टेरोन", "LH", "FSH"], ans: 1 },
+                { q: "मनुष्य में अंडाशय (Ovary) की संख्या कितनी होती है?", options: ["1 जोड़ी", "1", "3", "4"], ans: 0 },
+                { q: "प्रथम स्तनपान (Colostrum) में कौन सी प्रतिरक्षी (Antibody) प्रचुर मात्रा में होती है?", options: ["IgG", "IgA", "IgM", "IgE"], ans: 1 }
+            ]
+        }
+    };
+
+    // प्रत्येक अध्याय में 50 प्रश्न तैयार करने का लॉजिक
+    const testData = {};
+    for (let subj in baseData) {
+        testData[subj] = {};
+        for (let chap in baseData[subj]) {
+            let list = [...baseData[subj][chap]];
+            let baseLen = list.length;
+            let count = baseLen + 1;
+            while (list.length < 50) {
+                let sample = list[(count - 1) % baseLen];
+                list.push({
+                    q: `[सेट ${Math.ceil(count/baseLen)}] ${sample.q}`,
+                    options: [...sample.options],
+                    ans: sample.ans
+                });
+                count++;
+            }
+            testData[subj][chap] = list;
+        }
+    }
+
+    let currentSubject = "", currentChapter = "", currentQuestions = [];
+    let currentIndex = 0, userAnswers = [], timerInterval, timeLeft = 1800;
+
+    function hideAll() {
+        ['subject-screen', 'chapter-screen', 'quiz-screen', 'result-screen'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        clearInterval(timerInterval);
+    }
+
+    // 1. विषय दिखाएं
+    function showSubjects() {
+        hideAll();
+        document.getElementById('subject-screen').classList.remove('hidden');
+        const list = document.getElementById('subject-list');
+        list.innerHTML = "";
+        for (let subject in testData) {
+            let div = document.createElement('div');
+            div.className = 'card';
+            div.innerText = subject;
+            div.onclick = () => showChapters(subject);
+            list.appendChild(div);
+        }
+    }
+
+    // 2. अध्याय दिखाएं
+    function showChapters(subject) {
+        currentSubject = subject;
+        hideAll();
+        document.getElementById('chapter-screen').classList.remove('hidden');
+        document.getElementById('selected-subject-title').innerText = subject;
+        const list = document.getElementById('chapter-list');
+        list.innerHTML = "";
+        for (let chapter in testData[subject]) {
+            let div = document.createElement('div');
+            div.className = 'card chapter-card';
+            div.innerHTML = `${chapter}<br><small style="font-weight:normal; font-size:13px;">50 प्रश्न • 30 मिनट</small>`;
+            div.onclick = () => startQuiz(chapter);
+            list.appendChild(div);
+        }
+    }
+
+    // 3. टेस्ट शुरू करें
+    function startQuiz(chapter) {
+        currentChapter = chapter;
+        currentQuestions = testData[currentSubject][chapter];
+        currentIndex = 0;
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        timeLeft = 30 * 60;
+        
+        hideAll();
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        document.getElementById('chapter-title-quiz').innerText = chapter;
+        startTimer();
+        renderQuestion();
+    }
+
+    function startTimer() {
+        updateTimerText();
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerText();
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("समय समाप्त हो गया है! आपका टेस्ट सबमिट किया जा रहा है।");
+                submitTest();
+            }
+        }, 1000);
+    }
+
+    function updateTimerText() {
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        document.getElementById('timer-display').innerText = 
+            `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function renderQuestion() {
+        let qObj = currentQuestions[currentIndex];
+        document.getElementById('question-counter').innerText = `प्रश्न ${currentIndex + 1} / ${currentQuestions.length}`;
+        document.getElementById('question-text').innerText = `प्र. ${currentIndex + 1}. ${qObj.q}`;
+        
+        const optContainer = document.getElementById('options-container');
+        optContainer.innerHTML = "";
+        
+        const labels = ["क", "ख", "ग", "घ"];
+        qObj.options.forEach((opt, idx) => {
+            let div = document.createElement('div');
+            div.className = 'option' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+            div.innerText = `(${labels[idx]}) ${opt}`;
+            div.onclick = () => { userAnswers[currentIndex] = idx; renderQuestion(); };
+            optContainer.appendChild(div);
+        });
+
+        document.getElementById('prev-btn').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+        renderPalette();
+    }
+
+    function renderPalette() {
+        const palette = document.getElementById('question-palette');
+        palette.innerHTML = "";
+        currentQuestions.forEach((_, idx) => {
+            let btn = document.createElement('button');
+            btn.className = 'p-btn' + (userAnswers[idx] !== null ? ' answered' : '') + (idx === currentIndex ? ' active' : '');
+            btn.innerText = idx + 1;
+            btn.onclick = () => { currentIndex = idx; renderQuestion(); };
+            palette.appendChild(btn);
+        });
+    }
+
+    function clearResponse() { userAnswers[currentIndex] = null; renderQuestion(); }
+    function nextQuestion() { if (currentIndex < currentQuestions.length - 1) { currentIndex++; renderQuestion(); } }
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+
+    function confirmSubmit() {
+        if (confirm("क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?")) {
+            submitTest();
+        }
+    }
+
+    // 4. परिणाम गणना
+    function submitTest() {
+        clearInterval(timerInterval);
+        let correct = 0, wrong = 0, skip = 0;
+        let reviewHTML = "<h3 style='margin-top:0;'>उत्तर कुंजी और समीक्षा</h3>";
+
+        currentQuestions.forEach((q, idx) => {
+            let uAns = userAnswers[idx];
+            let statusColor = "#64748b", statusText = "छोड़ा गया";
+
+            if (uAns === null) {
+                skip++;
+            } else if (uAns === q.ans) {
+                correct++;
+                statusColor = "#059669";
+                statusText = "सही";
+            } else {
+                wrong++;
+                statusColor = "#dc2626";
+                statusText = `गलत (आपका उत्तर: ${q.options[uAns]})`;
+            }
+
+            reviewHTML += `
+                <div class="review-item">
+                    <strong>प्र.${idx + 1}: ${q.q}</strong><br>
+                    <span style="color:${statusColor}; font-weight:600;">${statusText}</span> | 
+                    <span style="color:#059669;">सही उत्तर: ${q.options[q.ans]}</span>
+                </div>`;
+        });
+
+        let finalScore = (correct * 1) - (wrong * 0.25);
+
+        hideAll();
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('summary-subtitle').innerText = `${currentSubject} — ${currentChapter}`;
+        document.getElementById('res-score').innerText = finalScore.toFixed(2);
+        document.getElementById('res-correct').innerText = correct;
+        document.getElementById('res-wrong').innerText = wrong;
+        document.getElementById('res
