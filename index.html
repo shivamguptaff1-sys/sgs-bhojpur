@@ -518,7 +518,8 @@
             }
         };
 
-        // App State
+                // App State
+        const SECRET_CODE = "6203";
         let studentName = "";
         let currentSubjectKey = "";
         let currentChapterKey = "";
@@ -545,14 +546,26 @@
             document.getElementById("nameError").classList.add("hidden");
         }
 
+        function hideCodeError() {
+            document.getElementById("codeError").classList.add("hidden");
+        }
+
         // Open Chapters List
         function openSubSubjects(subjectKey) {
             const nameInput = document.getElementById("txtName");
+            const codeInput = document.getElementById("txtCode");
             const enteredName = nameInput.value.trim();
+            const enteredCode = codeInput.value.trim();
 
             if (!enteredName) {
                 document.getElementById("nameError").classList.remove("hidden");
                 nameInput.focus();
+                return;
+            }
+
+            if (enteredCode !== SECRET_CODE) {
+                document.getElementById("codeError").classList.remove("hidden");
+                codeInput.focus();
                 return;
             }
 
