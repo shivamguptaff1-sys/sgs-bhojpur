@@ -52,7 +52,26 @@
                 </p>
             </div>
 
+            <div class="mb-5">
+                <label for="txtCode" class="block font-bold mb-2 text-sm text-slate-700">
+                    4-अंकों का पासकोड (4-Digit Code):
+                </label>
+                <input
+                    type="password"
+                    id="txtCode"
+                    maxlength="4"
+                    inputmode="numeric"
+                    placeholder="****"
+                    class="w-full p-3 border-2 border-slate-300 rounded-xl text-base outline-none focus:border-[#2563eb] transition-colors tracking-widest"
+                    oninput="hideCodeError()"
+                >
+                <p id="codeError" class="hidden text-red-600 text-sm font-semibold mt-2">
+                    ⚠ गलत कोड! कृपया सही 4-अंकों का कोड दर्ज करें।
+                </p>
+            </div>
+
             <p class="font-bold mb-3 text-slate-500 text-sm">नीचे मुख्य विषय (Subject) चुनें:</p>
+
 
             <button
                 type="button"
